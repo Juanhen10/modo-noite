@@ -1,11 +1,13 @@
-const CACHE = "modo-noite-v1";
+const CACHE = "modo-noite-v2";
 const ASSETS = [
   "./",
   "./index.html",
   "./assets/css/style.css",
   "./assets/js/app.js",
   "./manifest.webmanifest",
-  "./assets/icon.svg"
+  "./assets/icon.svg",
+  "./assets/icon-192.png",
+  "./assets/icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {

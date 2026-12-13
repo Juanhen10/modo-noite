@@ -1,0 +1,21 @@
+{
+  "name": "Modo Noite — ritual antes de dormir",
+  "short_name": "Modo Noite",
+  "description": "Contagem para desligar, ritual da noite e constância para deixar o celular longe da cama.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c0f14",
+  "theme_color": "#0c0f14",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modo Noite — seu ritual antes de dormir</title>
+<meta name="description" content="Um ritual simples para desacelerar antes de dormir e deixar o celular longe da cama.">
+<meta name="theme-color" content="#0c0f14">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
+      <span>Modo Noite</span>
+    </div>
+    <button class="install-btn" id="install-btn" type="button" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+      Instalar
+    </button>
+  </header>
+
+  <main>
+    <section class="view" id="view-hoje">
+      <p class="hello" id="greeting">Boa noite</p>
+      <h1 class="view-title">Sua noite começa aqui.</h1>
+      <p class="view-sub">Celular de lado, corpo mais leve, mente mais calma.</p>
+
+      <div class="clock-card">
+        <div class="clock" id="clock">--:--</div>
+        <p class="clock-date" id="clock-date"></p>
+        <p class="phase" id="phase"></p>
+        <div class="windbar" aria-hidden="true"><span id="windbar-fill"></span></div>
+      </div>
+
+      <div class="streak-card">
+        <div class="streak-main">
+          <span id="streak-num">0</span>
+          <span class="streak-label">noites seguidas<br>sem celular na cama</span>
+        </div>
+        <button class="toggle-btn" id="phone-away" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-11"/></svg>
+          <span id="phone-away-label">Marcar hoje</span>
+        </button>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="go-ritual" type="button">Começar ritual</button>
+        <button class="btn btn-ghost" id="go-breathe" type="button">Respirar 3 min</button>
+      </div>
+
+      <div class="tip-card">
+        <p class="tip-kicker">Dica de hoje</p>
+        <p class="tip-text" id="tip"></p>
+      </div>
+    </section>
+
+    <section class="view" id="view-ritual" hidden>
+      <p class="hello">Desacelere</p>
+      <h1 class="view-title">Ritual da noite.</h1>
+      <p class="view-sub">Passos pequenos, sem pressa. Marque o que já fez.</p>
+
+      <div class="ritual-progress">
+        <div class="windbar" aria-hidden="true"><span id="ritual-fill"></span></div>
+        <p class="ritual-count" id="ritual-count">0 de 5 passos</p>
+      </div>
+
+      <ul class="ritual-list" id="ritual-list"></ul>
+
+      <button class="btn btn-ghost ritual-all" id="ritual-all" type="button">Marcar tudo</button>
+    </section>
+
+    <section class="view" id="view-progresso" hidden>
+      <p class="hello">Constância</p>
+      <h1 class="view-title">Seu progresso.</h1>
+      <p class="view-sub">Sem cobrança. Só o retrato do que você está construindo.</p>
+
+      <div class="stats-grid">
+        <div class="stat"><span id="stat-streak">0</span><label>sequência atual</label></div>
+        <div class="stat"><span id="stat-best">0</span><label>melhor sequência</label></div>
+        <div class="stat"><span id="stat-month">0</span><label>noites no mês</label></div>
+      </div>
+
+      <div class="heatmap-card">
+        <div class="heatmap-head">
+          <strong id="heatmap-month">Últimas 4 semanas</strong>
+          <span class="heatmap-count" id="heatmap-count">0 noites</span>
+        </div>
+        <div class="heatmap-weekdays" aria-hidden="true">
+          <span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span>
+        </div>
+        <div class="heatmap" id="heatmap" role="img" aria-label="Mapa das últimas 4 semanas"></div>
+        <div class="heatmap-legend">
+          <span class="legend"><i class="dot is-empty"></i>sem registro</span>
+          <span class="legend"><i class="dot is-done"></i>celular longe</span>
+          <span class="legend"><i class="dot is-today"></i>hoje</span>
+        </div>
+      </div>
+
+      <p class="small-note">A sequência conta noites em que você marcou “celular longe da cama”. Se hoje ainda não marcou, a contagem considera até ontem.</p>
+    </section>
+
+    <section class="view" id="view-ajustes" hidden>
+      <p class="hello">Do seu jeito</p>
+      <h1 class="view-title">Ajustes.</h1>
+      <p class="view-sub">Tudo fica salvo só neste aparelho.</p>
+
+      <div class="field">
+        <label for="bedtime">Hora de dormir</label>
+        <input type="time" id="bedtime" inputmode="numeric">
+      </div>
+
+      <div class="field">
+        <label for="winddown">Começar a desacelerar</label>
+        <select id="winddown">
+          <option value="15">15 minutos antes</option>
+          <option value="30">30 minutos antes</option>
+          <option value="45">45 minutos antes</option>
+          <option value="60">60 minutos antes</option>
+        </select>
+      </div>
+
+      <div class="field switch-row">
+        <div>
+          <strong>Lembrete noturno</strong>
+          <small>Só funciona com o app aberto.</small>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="reminder">
+          <span></span>
+        </label>
+      </div>
+
+      <button class="btn btn-ghost" id="notify-btn" type="button">Ativar notificações</button>
+
+      <details class="help">
+        <summary>Como bloquear de verdade no Android</summary>
+        <p>Um app web não pode bloquear outros apps. Para isso, use o próprio Android:</p>
+        <ol>
+          <li>Abra <strong>Configurações &gt; Bem-estar Digital</strong>.</li>
+          <li>Toque em <strong>Modo hora de dormir</strong> e defina o mesmo horário do app.</li>
+          <li>Ative <strong>Foco Sono</strong> (ou “Modo descanso”) para silenciar e escurecer a tela.</li>
+          <li>Em <strong>Limites de apps</strong>, defina tempo para Instagram, TikTok, YouTube e outros.</li>
+        </ol>
+        <p>O app cuida do ritual e da constância; o sistema cuida do bloqueio.</p>
+      </details>
+
+      <button class="btn btn-danger" id="reset-btn" type="button">Apagar meus dados</button>
+      <p class="small-note">Seus registros não saem do seu navegador. Nada é enviado para servidor.</p>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="Navegação principal">
+    <button class="tab is-active" type="button" data-view="hoje" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>
+      Hoje
+    </button>
+    <button class="tab" type="button" data-view="ritual">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11"/><path d="M9 12h11"/><path d="M9 18h11"/><path d="M4 6l1 1 1.5-2"/><path d="M4 12l1 1 1.5-2"/><path d="M4 18l1 1 1.5-2"/></svg>
+      Ritual
+    </button>
+    <button class="tab" type="button" data-view="progresso">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>
+      Progresso
+    </button>
+    <button class="tab" type="button" data-view="ajustes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10"/><path d="M18 7h2"/><circle cx="16" cy="7" r="2"/><path d="M4 17h2"/><path d="M10 17h10"/><circle cx="8" cy="17" r="2"/></svg>
+      Ajustes
+    </button>
+  </nav>
+</div>
+
+<div class="focus-overlay" id="focus" aria-hidden="true">
+  <div class="focus-inner">
+    <p class="focus-kicker">Respiração</p>
+    <div class="breath" aria-hidden="true">
+      <span class="breath-circle"></span>
+      <span class="breath-text">Inspire… expire…</span>
+    </div>
+    <p class="focus-timer" id="focus-timer">03:00</p>
+    <p class="focus-hint" id="focus-hint">Deixe o celular apoiado e só respire.</p>
+    <div class="focus-actions">
+      <button class="btn btn-ghost" id="focus-mark" type="button" hidden>Marcar celular longe</button>
+      <button class="btn btn-primary" id="focus-close" type="button">Encerrar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Modo Noite">
+  <defs>
+    <linearGradient id="moon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2b45f"/>
+      <stop offset="1" stop-color="#6fd3c4"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f2b45f" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#f2b45f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#0c0f14"/>
+  <circle cx="264" cy="256" r="190" fill="url(#glow)"/>
+  <path d="M348 108a168 168 0 1 0 0 296 132 132 0 0 1 0-296z" fill="url(#moon)"/>
+  <circle cx="366" cy="150" r="7" fill="#f8d29a" opacity="0.9"/>
+  <circle cx="400" cy="214" r="4.5" fill="#f8d29a" opacity="0.75"/>
+  <circle cx="330" cy="96" r="3.5" fill="#f8d29a" opacity="0.6"/>
+</svg>
